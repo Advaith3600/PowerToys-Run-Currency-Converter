@@ -1,39 +1,59 @@
 param (
-    [string]$configuration = "Release"
+    [string]$configuration = "Release",
+    # Skip the NSIS installers (for CI or machines without makensis).
+    [switch]$zipOnly
 )
 
 $ErrorActionPreference = "Stop"
 
 $projectDirectory = "$PSScriptRoot\Community.PowerToys.Run.Plugin.CurrencyConverter"
+$project = "$projectDirectory\Community.PowerToys.Run.Plugin.CurrencyConverter.csproj"
 $jsonContent = Get-Content -Path "$projectDirectory\plugin.json" -Raw | ConvertFrom-Json
 $version = $jsonContent.version
 $name = $jsonContent.name
 
+New-Item -ItemType Directory -Force -Path "$PSScriptRoot\bin" | Out-Null
+
 foreach ($platform in "x64", "ARM64")
 {
-    if (Test-Path -Path "$PSScriptRoot\bin\$name-$version-$platform.zip")
+    $zip = "$PSScriptRoot\bin\$name-$version-$platform.zip"
+    if (Test-Path -Path $zip)
     {
-        Remove-Item -Path "$PSScriptRoot\bin\$name-$version-$platform.zip"
+        Remove-Item -Path $zip
     }
 
-    if (Test-Path -Path "$projectDirectory\bin")
+    foreach ($folder in "bin", "obj")
     {
-        Remove-Item -Path "$projectDirectory\bin\*" -Recurse
+        if (Test-Path -Path "$projectDirectory\$folder")
+        {
+            Remove-Item -Path "$projectDirectory\$folder\*" -Recurse
+        }
     }
 
-    if (Test-Path -Path "$projectDirectory\obj")
+    dotnet build $project -c $configuration /p:Platform=$platform --property WarningLevel=0
+    if ($LASTEXITCODE -ne 0)
     {
-        Remove-Item -Path "$projectDirectory\obj\*" -Recurse
+        throw "Build failed for $platform"
     }
 
-    dotnet build $projectDirectory.sln -c $configuration /p:Platform=$platform --property WarningLevel=0
+    $output = "$projectDirectory\bin\$platform\$configuration"
 
-    Remove-Item -Path "$projectDirectory\bin\*" -Recurse -Include *.xml, *.pdb, PowerToys.*, Wox.*, Microsoft.*
-    Rename-Item -Path "$projectDirectory\bin\$platform\$configuration" -NewName "$name"
+    # PowerToys already ships these assemblies; bundling them can clash with its own copies.
+    Remove-Item -Path "$output\*" -Recurse -Include *.xml, *.pdb, PowerToys.*, Wox.*, Microsoft.*
+    Rename-Item -Path $output -NewName "$name"
 
-    Compress-Archive -Path "$projectDirectory\bin\$platform\$name" -DestinationPath "$PSScriptRoot\bin\$name-$version-$platform.zip" -CompressionLevel Optimal
+    Compress-Archive -Path "$projectDirectory\bin\$platform\$name" -DestinationPath $zip -CompressionLevel Optimal
 }
 
-Set-Location -Path "exe"
-./build.ps1
-Set-Location -Path ".."
+if (-not $zipOnly)
+{
+    Push-Location -Path "$PSScriptRoot\exe"
+    try
+    {
+        ./build.ps1
+    }
+    finally
+    {
+        Pop-Location
+    }
+}
