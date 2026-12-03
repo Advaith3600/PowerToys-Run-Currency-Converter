@@ -93,7 +93,7 @@ namespace Community.PowerToys.Run.Plugin.CurrencyConverter
                 yield return new Result
                 {
                     Title = "Open the alias file",
-                    SubTitle = file,
+                    SubTitle = "Edit alias.json in your default editor · Changes apply on save",
                     IcoPath = _iconPath(),
                     ContextData = new ResultContext { Copy = file },
                     Action = _ => Helper.OpenLink(file),

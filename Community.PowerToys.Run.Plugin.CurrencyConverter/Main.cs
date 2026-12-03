@@ -220,13 +220,11 @@ namespace Community.PowerToys.Run.Plugin.CurrencyConverter
 
             results = [.. results.GroupBy(r => new { r.Title, r.SubTitle }).Select(g => g.First())];
 
-            if (!isGlobal)
+            // Keep the order the converter produced: PowerToys Run sorts by score.
+            // In global mode this also lifts conversions above generic fallbacks like web search.
+            for (int i = 0; i < results.Count; i++)
             {
-                // Keep the order the converter produced: PowerToys Run sorts by score.
-                for (int i = 0; i < results.Count; i++)
-                {
-                    results[i].Score = 1000 - i;
-                }
+                results[i].Score = 1000 - i;
             }
 
             return results;

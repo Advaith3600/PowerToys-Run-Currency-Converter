@@ -8,7 +8,7 @@ Convert fiat and crypto currencies from [PowerToys Run](https://learn.microsoft.
 
 > PowerToys is moving to [Command Palette](https://learn.microsoft.com/windows/powertoys/command-palette/overview). The same converter, with pins and a dock band on top, is available as [Currency Converter for Command Palette](https://github.com/Advaith3600/Command-Palette-Currency-Converter).
 
-![Screenshot](screenshots/screenshot1.png)
+![Converting 100 USD to EUR](screenshots/conversion.png)
 
 ## Why you'll love it
 
@@ -66,6 +66,8 @@ Press **Enter** to copy the converted amount and **Ctrl + Enter** to copy it wit
 
 `$$` with nothing after it shows examples, the alias manager and the list of supported currencies.
 
+![The home list](screenshots/home.png)
+
 ### Changing / removing the prefix
 
 You can change the `$$` prefix in the PowerToys Run settings. To convert without any prefix, turn on **Include in global result**:
@@ -74,7 +76,7 @@ You can change the `$$` prefix in the PowerToys Run settings. To convert without
 1 eur to usd
 ```
 
-![Screenshot](screenshots/screenshot2.png)
+![A conversion in the global results](screenshots/global.png)
 
 Without the prefix you get the same conversions, but warnings are hidden unless you turn them on in [settings](#settings).
 
@@ -86,7 +88,7 @@ Type just a number to convert from your local currency into your quick conversio
 $$ 102.2
 ```
 
-![Screenshot](screenshots/screenshot4.png)
+![Quick conversion of 3600 AED](screenshots/conversion-quick.png)
 
 ### Crypto and other currencies
 
@@ -97,7 +99,7 @@ $$ 1 btc to usd
 $$ 1000 usd to btc
 ```
 
-![Screenshot](screenshots/screenshot3.png)
+![Converting 1 BTC to USD](screenshots/conversion-crypto.png)
 
 ### Mathematical calculations
 
@@ -116,6 +118,8 @@ $$ 200 aed + 20 usd to eur
 $$ (2k aed + 500 usd) * 2 to eur
 $$ $100 - €20
 ```
+
+![Converting a mixed-currency calculation](screenshots/conversion-math.png)
 
 Once more than one currency appears, a bare number is in your local currency: in `200 aed + 5 + 20 usd`, the `5` is 5 of your local currency. Use brackets to apply a currency to a whole calculation: `200 aed + (5 + 20) usd` adds 25 USD. Money can be multiplied or divided by plain numbers, but not by other money.
 
@@ -141,6 +145,8 @@ $$ 5万円 to usd
 $$ 3 Mio. € in usd
 ```
 
+![Japanese numerals with a 万 shorthand](screenshots/cjk-numerals.png)
+
 A Latin or Cyrillic unit only counts when no letter follows it, so `5mxn` is still 5 MXN. `mil` is a thousand when your Windows regional language is Spanish or Portuguese, and `bn` is 10¹² when it is French.
 
 ### Your language and region
@@ -158,6 +164,8 @@ Currency names and the word for "to" work in many languages, and symbols that se
 | Korean | `원`, `달러`, `유로`, `엔`, `위안`, with particles like `달러를`, `원으로` | spaces are enough |
 
 Arrows (`→`, `->`, `=>`) mean "to" in every language.
+
+![A query in Russian](screenshots/languages.png)
 
 | Typed | Means | Unless your local currency is |
 |---|---|---|
@@ -183,9 +191,13 @@ The converter reads the shape of each number instead of assuming one style:
 | `1 234,56`, `1'234.50` | 1234.56, 1234.5 | Spaces and apostrophes only group thousands |
 | `1,234` or `1.500` | Depends | Could be either, so your region decides and the other reading is listed last |
 
+![1,234 EUR with the other reading listed last](screenshots/number-formats.png)
+
 Only the last row depends on your region; pick a fixed style in [settings](#settings) to stop seeing the other reading. Arabic, Persian, Devanagari, Thai and full-width digits, the `−`, `×` and `÷` signs, and Chinese, Japanese and Korean numerals (`三千五百`, `삼만원`, `3万5千`) all work.
 
 Small slips are fixed for you: `12.`, `12..5`, `5x100`, `100 usd =` and a missing `)` at the end. When a broken number has one clearly likely reading (`1.234.56`, `1 23 usd`), it is used and the guess is shown under the result. Anything else, such as `1,2,3`, gives an error that says what is wrong.
+
+![A typo guess for 1.234.56](screenshots/typo-guess.png)
 
 ## Aliases
 
@@ -200,11 +212,17 @@ Aliases map your own words to currency codes, for example `bucks` to `usd`. The 
 | `$$ alias export` | Saves a copy to your Downloads folder |
 | `$$ alias reset` | Restores the defaults after you confirm |
 
+![The alias list](screenshots/aliases.png)
+
+![Adding an alias](screenshots/aliases-create.png)
+
 Alias names can contain letters, currency symbols and `_`, but no digits or spaces. You can also edit the file directly: `$$ alias` has an **Open the alias file** entry, and changes apply as soon as you save. The file is `%LOCALAPPDATA%\Microsoft\PowerToys\PowerToys Run\Settings\Plugins\Community.PowerToys.Run.Plugin.CurrencyConverter\alias.json`.
 
 ## Settings
 
 Open PowerToys Settings → PowerToys Run → Plugins → Currency Converter.
+
+![Plugin settings](screenshots/settings.png)
 
 | Setting | What it does |
 |---|---|
