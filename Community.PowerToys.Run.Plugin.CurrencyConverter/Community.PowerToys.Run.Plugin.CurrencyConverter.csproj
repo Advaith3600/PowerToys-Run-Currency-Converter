@@ -1,6 +1,7 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
+		<!-- PowerToys Run loads plugins into its own process; net9 runs on both the .NET 9 (pre-0.100) and .NET 10 hosts. -->
 		<TargetFramework>net9.0-windows</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<UseWPF>true</UseWPF>
@@ -8,10 +9,13 @@
 		<UseWindowsForms>true</UseWindowsForms>
 		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
 		<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
-		<Version>$([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)plugin.json').Split(',')[5].Split(':')[1].Trim().Trim('"'))</Version>
-		<Platforms>x64;ARM64</Platforms>
-		<PlatformTarget>$(Platform)</PlatformTarget>
+		<Version>$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildThisFileDirectory)plugin.json')), '"Version"\s*:\s*"([^"]+)"').Groups[1].Value)</Version>
+		<NeutralLanguage>en</NeutralLanguage>
 	</PropertyGroup>
+
+	<ItemGroup>
+		<InternalsVisibleTo Include="Community.PowerToys.Run.Plugin.CurrencyConverter.Tests" />
+	</ItemGroup>
 
 	<ItemGroup>
 		<EmbeddedResource Include="alias.default.json">
@@ -20,29 +24,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Community.PowerToys.Run.Plugin.Dependencies" Version="0.90.0" />
-		<PackageReference Include="Community.PowerToys.Run.Plugin.Update" Version="0.3.0" />
+		<PackageReference Include="Community.PowerToys.Run.Plugin.Dependencies" />
+		<PackageReference Include="Community.PowerToys.Run.Plugin.Update" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<None Update="images\icon-black-24x24.png">
-		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-		</None>
-		<None Update="images\icon-black.png">
-			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
-		</None>
-		<None Update="images\icon-white-24x24.png">
-		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-		</None>
-		<None Update="images\icon-white.png">
-			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
-		</None>
-		<None Update="images\warning.png">
-			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
-		</None>
 		<None Update="plugin.json">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</None>
+		<None Update="images\**\*.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
 	</ItemGroup>
-	
+
 </Project>

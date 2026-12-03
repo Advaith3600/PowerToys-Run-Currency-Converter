@@ -1,0 +1,38 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: 10.0.x
+
+    - name: Check tag matches plugin.json
+      if: startsWith(github.ref, 'refs/tags/')
+      run: |
+        $version = (Get-Content Community.PowerToys.Run.Plugin.CurrencyConverter\plugin.json -Raw | ConvertFrom-Json).Version
+        if ('${{ github.ref_name }}' -ne "v$version") {
+          throw "Tag ${{ github.ref_name }} does not match plugin.json version $version"
+        }
+
+    - name: Build zips
+      run: ./build.ps1 -zipOnly
+
+    # The NSIS installers need the nsProcess plugin and are still built locally with ./build.ps1.
+    - name: Upload artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: CurrencyConverter-zips
+        path: bin\*.zip

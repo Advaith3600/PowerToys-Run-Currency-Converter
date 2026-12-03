@@ -7,7 +7,8 @@ PublisherSupportUrl: https://github.com/Advaith3600/PowerToys-Run-Currency-Conve
 Author: Advaith A J
 PackageName: PowerToys-Run-Currency-Converter
 PackageUrl: https://github.com/Advaith3600/PowerToys-Run-Currency-Converter
-License: MIT
+License: GPL-3.0-or-later
+LicenseUrl: https://github.com/Advaith3600/PowerToys-Run-Currency-Converter/blob/main/LICENSE
 Copyright: Advaith A J
 ShortDescription: PowerToys Run plugin which will convert real and crypto currencies.
 Description: |
@@ -22,4 +23,4 @@ Tags:
 - powertoys-run-plugin
 ReleaseNotesUrl: https://github.com/Advaith3600/PowerToys-Run-Currency-Converter/releases/tag/v__VERSION__
 ManifestType: defaultLocale
-ManifestVersion: 1.9.0
+ManifestVersion: 1.10.0
